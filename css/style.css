@@ -33,12 +33,33 @@ nav :hover {
   width: auto;
   filter: drop-shadow(0 0 8px #ff69b4);
 }
+   
 
 nav a {
   color: #f7dce7;
   text-decoration: none;
   font-size: 22px;
 }
+
+/* cookie melding */
+#cookie-popup {
+    position: fixed;
+    bottom: 15px;
+    left: 20%;
+    width: 50%;
+    padding: 15px;
+    background: #63384d;
+    color: white;
+    border-radius: 15px;
+}
+/* Knoppen van de cookie melding */
+#cookie-popup button {
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
 
 /* Light Mode-knop */
 #light-mode-button {
@@ -173,7 +194,6 @@ body.light-mode footer {
   font-family: "Bodoni Moda", serif;
   font-style: italic;
 }
-
 .quick-links a:hover {
   color: #ff69b4;
   box-shadow: 0 0 20px #ff69b4;
@@ -203,62 +223,96 @@ footer {
   font-style: italic;
 }
 
-/* Aanpassingen voor mobiele schermen. */
+/* Hamburger menu knop */
+.menu-button {
+    background: #63384d;
+    border: 2px solid #ffb6c9;
+    border-radius: 15px;
+    padding: 8px 12px;
+    color: #ff69b4;
+    font-size: 28px;
+    cursor: pointer;
+    display: none;
+}
+/* Aanpassingen voor mobiele schermen */
 @media (max-width: 768px) {
-  nav {
-    width: 95%;
-    max-width: 600px;
-    padding: 20px 15px;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .nav-links {
-    flex: 1;
-    flex-wrap: nowrap;
-    justify-content: space-evenly;
-    margin-left: 0;
-    gap: 8px;
-  }
 
-  nav a {
-    font-size: 16px;
-    white-space: nowrap;
-  }
+    nav {
+        width: 95%;
+        max-width: 600px;
+        padding: 20px 15px;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
 
-  .intro {
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    padding: 20px;
-    box-sizing: border-box;
-  }
+    /* Hamburgerknop zichtbaar maken */
+    .menu-button {
+        display: block;
+    }
 
-  .intro-tekst {
-    width: 100%;
-    text-align: center;
-  }
+    /* Navigatielinks verbergen */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin: 15px 0 0;
+        gap: 15px;
+        align-items: center;
+    }
 
-  .intro-tekst h1 {
-    font-size: 40px;
-  }
-  .intro-tekst p {
-    font-size: 18px;
-  }
+    /* Navigatielinks tonen wanneer menu geopend is */
+    .nav-links.active {
+        display: flex;
+    }
 
-  .foto {
-    max-width: 80%;
-    height: auto;
-  }
+    nav a {
+        font-size: 16px;
+        white-space: nowrap;
+    }
 
-  .quick-links {
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
-  }
+    .intro {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+    }
 
-  .quick-links a {
-    width: 80%;
-    min-height: 100px;
-    box-sizing: border-box;
-  }
+    .intro-tekst {
+        width: 100%;
+        text-align: center;
+    }
+
+    .intro-tekst h1 {
+        font-size: 40px;
+    }
+
+    .intro-tekst p {
+        font-size: 18px;
+    }
+
+    .foto {
+        max-width: 80%;
+        height: auto;
+    }
+
+    .quick-links {
+        justify-content: space-between;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .quick-links a {
+        width: 80%;
+        min-height: 100px;
+        box-sizing: border-box;
+    }
+}
+
+/* Plaats de countdown rechtsboven in de hoek */
+.countdown {
+    position: absolute;
+    top: 10px;
+       font-style: italic;
 }
