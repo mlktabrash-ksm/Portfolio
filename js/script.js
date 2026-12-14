@@ -33,9 +33,9 @@ if (currentPage.endsWith("/index.html") || currentPage === "/") {
 }
 
 // LIGHT MODE
+
 // Zoek de Light Mode-knop in HTML.
 const lightModeButton = document.getElementById("light-mode-button");
-
 
 // Controleer of Light Mode eerder is ingeschakeld.
 if (localStorage.getItem("lightMode") === "enabled") {
@@ -44,12 +44,24 @@ if (localStorage.getItem("lightMode") === "enabled") {
 
 // Controleer of de knop bestaat.
 if (lightModeButton) {
-  // Luister wanneer de gebruiker op de knop klikt.
-  lightModeButton.addEventListener("click", function () {
-    document.body.classList.toggle("light-mode");
-    console.log("Light mode is gewijzigd.");
-  });
+
+    // Luister wanneer de gebruiker op de knop klikt.
+    lightModeButton.addEventListener("click", function () {
+
+        document.body.classList.toggle("light-mode");
+
+        // Onthoud de gekozen modus.
+        if (document.body.classList.contains("light-mode")) {
+            localStorage.setItem("lightMode", "enabled");
+        } else {
+            localStorage.setItem("lightMode", "disabled");
+        }
+
+        console.log("Light mode is gewijzigd.");
+    });
 }
+
+
 
 // HOVER OVER DE AFBEELDING
 // Zoek de afbeelding in HTML.
